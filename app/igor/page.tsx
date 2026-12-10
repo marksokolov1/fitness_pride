@@ -7,7 +7,7 @@ const pageUrl = 'https://fitnessprideschool.ru/igor/';
 const portrait = '/teachers/igor-maistruk.jpg';
 const title = 'Игорь Майструк — персональное онлайн-сопровождение';
 const description =
-  'Месяц тренировок по программе Игоря Майструка. Видео упражнений, рекомендации по питанию и личная обратная связь в Telegram.';
+  'Персональное онлайн-ведение с Игорем Майструком. Авторская программа, видео упражнений, рекомендации по питанию и личная обратная связь.';
 
 export const metadata: Metadata = {
   title,
@@ -29,7 +29,7 @@ const enrollmentOpen = true;
 const telegramProfile = 'https://t.me/igor_maistruk';
 const message = 'Игорь, здравствуйте! Хочу узнать условия онлайн-сопровождения.';
 
-const month = [
+const coachingStages = [
   {
     label: 'Перед стартом',
     title: 'Лично созваниваемся',
@@ -41,14 +41,19 @@ const month = [
     text: 'В FitFreak будут тренировки и мои видео с демонстрацией упражнений. По питанию дам ориентиры по калориям и БЖУ и подскажу, какие продукты помогут их набрать.',
   },
   {
-    label: 'В течение месяца',
+    label: 'По ходу работы',
     title: 'Я веду вас и корректирую план',
     text: 'Вы рассказываете в Telegram, как проходят занятия. Я отвечаю лично и при необходимости меняю упражнения, нагрузку или калорийность с учётом вашей активности.',
+  },
+  {
+    label: 'После первого месяца',
+    title: 'Определяем следующий шаг',
+    text: 'Обсудим, что изменилось и над чем стоит работать дальше. Если решим продолжить, я обновлю программу под следующую цель.',
   },
 ];
 
 const questions = [
-  ['Кто будет отвечать мне в Telegram?', 'Я сам. В течение месяца вы можете писать мне о тренировках и питании. Формат и частоту сверок обсудим перед стартом.'],
+  ['Кто будет отвечать мне в Telegram?', 'Я сам. Во время сопровождения вы можете писать мне о тренировках и питании. Формат и частоту сверок обсудим перед стартом.'],
   ['Что нужно для занятий?', 'Вы тренируетесь самостоятельно в удобное время. На созвоне обсудим, где вы занимаетесь и какое оборудование у вас есть. План и видео будут доступны в FitFreak.'],
   ['Как узнать стоимость и начать?', 'Напишите мне в Telegram. Обсудим вашу цель, стоимость сопровождения, условия доступа к FitFreak и когда сможем начать.'],
 ];
@@ -79,35 +84,40 @@ export default function IgorCoachingPage() {
       </header>
 
       <main id="coaching">
-        <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="coaching-title">
-          <div className={styles.heroHeading}>
-            <p className={styles.eyebrow}>Персональное онлайн-ведение 1:1</p>
-            <h1 id="coaching-title">Месяц тренировок <em>вместе со мной</em></h1>
-          </div>
-          <figure className={styles.portrait}>
-            <Image
-              src={portrait}
-              alt="Игорь Майструк в тренажёрном зале"
-              fill
-              preload
-              sizes="(max-width: 760px) 100vw, (max-width: 1220px) 45vw, 560px"
-            />
-            <figcaption><strong>Игорь Майструк</strong><span>Более 15 лет в фитнесе</span></figcaption>
-          </figure>
-          <div className={styles.heroCopy}>
-            <p className={styles.intro}>Я адаптирую свою программу под вас, покажу упражнения в своих видео и помогу с питанием. Весь месяц вы общаетесь напрямую со мной.</p>
-            <div className={styles.heroAction}>
-              <ConditionsLink className={styles.button} />
-              <span>{enrollmentOpen ? 'Мест немного: каждого веду лично' : 'Сейчас все места заняты'}</span>
+        <section className={styles.heroStage} aria-labelledby="coaching-title">
+          <div className={`${styles.wrap} ${styles.hero}`}>
+            <div className={styles.heroHeading}>
+              <p className={styles.eyebrow}>Персональное онлайн-ведение 1:1</p>
+              <h1 id="coaching-title"><span>Ваш тренер.</span> <em>На каждом этапе.</em></h1>
+            </div>
+            <figure className={styles.portrait}>
+              <Image
+                src={portrait}
+                alt="Игорь Майструк в тренажёрном зале"
+                fill
+                preload
+                sizes="(max-width: 760px) 100vw, (max-width: 1220px) 45vw, 560px"
+              />
+              <figcaption><strong>Игорь Майструк</strong><span>Фитнес-тренер и нутрициолог</span></figcaption>
+            </figure>
+            <div className={styles.heroCopy}>
+              <p className={styles.intro}>Я лично веду вас в тренировках и помогаю с питанием. В первый месяц мы выстроим режим, а дальше я буду адаптировать программу по мере вашего прогресса.</p>
+              <div className={styles.heroAction}>
+                <ConditionsLink className={styles.button} />
+                <span>{enrollmentOpen ? 'Мест немного. Вы общаетесь напрямую со мной.' : 'Сейчас все места заняты'}</span>
+              </div>
             </div>
           </div>
         </section>
 
         <section className={styles.lightSection} aria-labelledby="coaching-process">
-          <div className={`${styles.wrap} ${styles.reveal}`}>
-            <h2 id="coaching-process">Как пройдёт наш месяц</h2>
-            <ol className={styles.steps}>
-              {month.map(({ label, title, text }) => (
+          <div className={`${styles.wrap} ${styles.process}`}>
+            <div className={styles.processIntro}>
+              <h2 id="coaching-process">Как мы будем работать</h2>
+              <p>Начинаем с личного созвона. Дальше я веду вас по программе и помогаю понять, когда менять нагрузку, питание или график.</p>
+            </div>
+            <ol className={styles.steps} role="list">
+              {coachingStages.map(({ label, title, text }) => (
                 <li key={title}>
                   <p className={styles.phase}>{label}</p>
                   <h3>{title}</h3>
@@ -135,9 +145,13 @@ export default function IgorCoachingPage() {
             <div>
               <p className={styles.eyebrow}>Ваш тренер</p>
               <h2 id="coaching-bio">Игорь Майструк</h2>
-              <p>Я фитнес-тренер, нутрициолог и основатель школы Fitness Pride, где мы готовим фитнес-инструкторов. У меня высшее образование по адаптивной физической культуре. В работе я объясняю, для чего нужно каждое упражнение и когда стоит менять нагрузку.</p>
+              <p>Я фитнес-тренер и нутрициолог. Как преподаватель, я привык объяснять, зачем нужно упражнение и когда пора менять нагрузку. Так вы понимаете, почему план устроен именно так, и увереннее тренируетесь самостоятельно.</p>
             </div>
-            <p className={styles.experience}><strong>15+</strong><span>лет в фитнесе</span></p>
+            <dl className={styles.credentials}>
+              <div><dt>Опыт</dt><dd>Более 15 лет в фитнесе</dd></div>
+              <div><dt>Образование</dt><dd>Адаптивная физическая культура</dd></div>
+              <div><dt>Преподавание</dt><dd>Основатель школы Fitness Pride</dd></div>
+            </dl>
           </div>
         </section>
 
