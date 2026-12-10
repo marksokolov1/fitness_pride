@@ -120,13 +120,13 @@ export default function IgorCoachingPage() {
 
         <section className={`${styles.wrap} ${styles.example} ${styles.reveal}`} aria-labelledby="coaching-example">
           <div>
-            <h2 id="coaching-example">Когда меняется ваш график, я меняю план</h2>
-            <p>Вы рассказываете, что происходит между тренировками. Я подбираю решение и объясняю, как продолжать.</p>
+            <h2 id="coaching-example">Как я корректирую вашу нагрузку</h2>
+            <p>По вашим отчётам я вижу, как даётся нагрузка, и объясняю, что изменить к следующей тренировке.</p>
           </div>
           <div className={styles.exchange}>
             <p className={styles.eyebrow}>Пример переписки</p>
-            <div className={styles.clientMessage}><strong>Вы</strong><p>На этой неделе успеваю в зал только дважды. Что делать с третьей тренировкой?</p></div>
-            <div className={styles.coachMessage}><strong>Игорь</strong><p>Распределю основные упражнения на два занятия. В программе отмечу, какие подходы пока сократить.</p></div>
+            <div className={styles.clientMessage}><strong>Вы</strong><p>В жиме гантелей сделал 12 повторений в первом подходе, а в последнем только 7. На следующей тренировке вес прибавлять?</p></div>
+            <div className={styles.coachMessage}><strong>Игорь</strong><p>Вес пока оставим. В первом подходе остановись на 10 повторениях и чуть дольше отдохни перед следующим. Посмотрим, получится ли выполнить все подходы ровнее. Обновлю это в плане.</p></div>
           </div>
         </section>
 
