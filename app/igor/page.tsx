@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { SiTelegram } from 'react-icons/si';
 import styles from './igor.module.css';
 
 const pageUrl = 'https://fitnessprideschool.ru/igor/';
@@ -28,25 +29,28 @@ const enrollmentOpen = true;
 const telegramProfile = 'https://t.me/igor_maistruk';
 const message = 'Игорь, здравствуйте! Хочу узнать условия онлайн-сопровождения.';
 
-const benefits = [
+const month = [
   {
-    title: 'Программа и мои видео',
-    text: 'Я адаптирую свою программу под вашу цель, опыт, график и доступное оборудование. В FitFreak вы увидите план тренировок и мои видео с демонстрацией упражнений.',
+    label: 'Перед стартом',
+    title: 'Лично созваниваемся',
+    text: 'Обсудим вашу цель, опыт, график и оборудование. Так я пойму, как адаптировать свою программу под вас.',
   },
   {
-    title: 'Питание под вашу нагрузку',
-    text: 'Дам ориентиры по калориям, белкам, жирам и углеводам и подскажу, какие продукты помогут их набрать. При необходимости пересмотрю калорийность с учётом вашей активности и того, как идут тренировки.',
+    label: 'Тренировки и питание',
+    title: 'Вы получаете мой план и видео',
+    text: 'В FitFreak будут тренировки и мои видео с демонстрацией упражнений. По питанию дам ориентиры по калориям и БЖУ и подскажу, какие продукты помогут их набрать.',
   },
   {
-    title: 'Личная связь со мной',
-    text: 'В течение месяца мы общаемся в Telegram. Вы рассказываете, как проходят занятия, а я отвечаю на вопросы и при необходимости меняю упражнения, нагрузку или расписание.',
+    label: 'В течение месяца',
+    title: 'Я веду вас и корректирую план',
+    text: 'Вы рассказываете в Telegram, как проходят занятия. Я отвечаю лично и при необходимости меняю упражнения, нагрузку или калорийность с учётом вашей активности.',
   },
 ];
 
-const steps = [
-  ['Созваниваемся', 'На старте обсуждаем вашу цель, опыт и сколько времени вы готовы выделять на тренировки.'],
-  ['Начинаете тренироваться', 'Я даю вам адаптированную программу, видео упражнений и рекомендации по питанию. Занимаетесь самостоятельно в удобное время.'],
-  ['Сверяемся по ходу месяца', 'Вы делитесь обратной связью в Telegram. Я смотрю, как идёт работа, объясняю, что стоит изменить, и корректирую план.'],
+const questions = [
+  ['Кто будет отвечать мне в Telegram?', 'Я сам. В течение месяца вы можете писать мне о тренировках и питании. Формат и частоту сверок обсудим перед стартом.'],
+  ['Что нужно для занятий?', 'Вы тренируетесь самостоятельно в удобное время. На созвоне обсудим, где вы занимаетесь и какое оборудование у вас есть. План и видео будут доступны в FitFreak.'],
+  ['Как узнать стоимость и начать?', 'Напишите мне в Telegram. Обсудим вашу цель, стоимость сопровождения, условия доступа к FitFreak и когда сможем начать.'],
 ];
 
 function ConditionsLink({ className }: { className?: string }) {
@@ -54,6 +58,7 @@ function ConditionsLink({ className }: { className?: string }) {
 
   return (
     <a className={className} href={`${telegramProfile}?text=${encodeURIComponent(message)}`}>
+      <SiTelegram aria-hidden="true" focusable="false" />
       Узнать условия
     </a>
   );
@@ -66,26 +71,18 @@ export default function IgorCoachingPage() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <span className={styles.name}>Игорь Майструк</span>
-          <span className={styles.headerDescriptor}>Персональное онлайн-сопровождение</span>
-          <ConditionsLink className={`${styles.button} ${styles.headerButton}`} />
+          <p className={styles.status}>
+            <span className={enrollmentOpen ? styles.openDot : styles.closedDot} aria-hidden="true" />
+            {enrollmentOpen ? 'Набор открыт' : 'Набор закрыт'}
+          </p>
         </div>
       </header>
 
       <main id="coaching">
         <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="coaching-title">
-          <div className={styles.heroCopy}>
-            <p className={styles.status}>
-              <span className={enrollmentOpen ? styles.openDot : styles.closedDot} aria-hidden="true" />
-              {enrollmentOpen ? 'Набор открыт · места ограничены' : 'Набор закрыт'}
-            </p>
-            <h1 id="coaching-title">Месяц тренировок <em>под моим руководством</em></h1>
-            <p className={styles.intro}>
-              Я Игорь Майструк. Вы тренируетесь онлайн по моей программе с моими видео и рекомендациями по питанию. Я адаптирую план под вас и лично сопровождаю вас в течение месяца.
-            </p>
-            <div className={styles.heroAction}>
-              <ConditionsLink className={styles.button} />
-              {enrollmentOpen && <span>Откроется чат со мной в Telegram</span>}
-            </div>
+          <div className={styles.heroHeading}>
+            <p className={styles.eyebrow}>Персональное онлайн-ведение 1:1</p>
+            <h1 id="coaching-title">Месяц тренировок <em>вместе со мной</em></h1>
           </div>
           <figure className={styles.portrait}>
             <Image
@@ -93,50 +90,71 @@ export default function IgorCoachingPage() {
               alt="Игорь Майструк в тренажёрном зале"
               fill
               preload
-              sizes="(max-width: 760px) 100vw, (max-width: 1220px) 42vw, 500px"
+              sizes="(max-width: 760px) 100vw, (max-width: 1220px) 45vw, 560px"
             />
-            <figcaption>Фитнес-тренер и нутрициолог <span>Более 15 лет в фитнесе</span></figcaption>
+            <figcaption><strong>Игорь Майструк</strong><span>Более 15 лет в фитнесе</span></figcaption>
           </figure>
-        </section>
-
-        <section className={styles.lightSection} aria-labelledby="coaching-benefits">
-          <div className={styles.wrap}>
-            <h2 id="coaching-benefits">Что входит в месяц сопровождения</h2>
-            <div className={styles.benefits}>
-              {benefits.map(({ title, text }) => (
-                <article key={title}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
+          <div className={styles.heroCopy}>
+            <p className={styles.intro}>Я адаптирую свою программу под вас, покажу упражнения в своих видео и помогу с питанием. Весь месяц вы общаетесь напрямую со мной.</p>
+            <div className={styles.heroAction}>
+              <ConditionsLink className={styles.button} />
+              <span>{enrollmentOpen ? 'Мест немного: каждого веду лично' : 'Сейчас все места заняты'}</span>
             </div>
           </div>
         </section>
 
-        <section className={`${styles.wrap} ${styles.process}`} aria-labelledby="coaching-process">
-          <div>
-            <h2 id="coaching-process">Как мы будем работать</h2>
-            <p>Весь формат онлайн. Подойдёт, если вы уже занимаетесь самостоятельно или возвращаетесь к тренировкам после перерыва и хотите идти по понятному плану.</p>
+        <section className={styles.lightSection} aria-labelledby="coaching-process">
+          <div className={`${styles.wrap} ${styles.reveal}`}>
+            <h2 id="coaching-process">Как пройдёт наш месяц</h2>
+            <ol className={styles.steps}>
+              {month.map(({ label, title, text }) => (
+                <li key={title}>
+                  <p className={styles.phase}>{label}</p>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className={styles.steps}>
-            {steps.map(([title, text]) => (
-              <li key={title}><h3>{title}</h3><p>{text}</p></li>
-            ))}
-          </ol>
+        </section>
+
+        <section className={`${styles.wrap} ${styles.example} ${styles.reveal}`} aria-labelledby="coaching-example">
+          <div>
+            <h2 id="coaching-example">Когда меняется ваш график, я меняю план</h2>
+            <p>Вы рассказываете, что происходит между тренировками. Я подбираю решение и объясняю, как продолжать.</p>
+          </div>
+          <div className={styles.exchange}>
+            <p className={styles.eyebrow}>Пример переписки</p>
+            <div className={styles.clientMessage}><strong>Вы</strong><p>На этой неделе успеваю в зал только дважды. Что делать с третьей тренировкой?</p></div>
+            <div className={styles.coachMessage}><strong>Игорь</strong><p>Распределю основные упражнения на два занятия. В программе отмечу, какие подходы пока сократить.</p></div>
+          </div>
         </section>
 
         <section className={styles.bio} aria-labelledby="coaching-bio">
-          <div className={`${styles.wrap} ${styles.bioInner}`}>
-            <h2 id="coaching-bio">Обо мне</h2>
-            <p>Я фитнес-тренер, нутрициолог и основатель школы Fitness Pride, где мы готовим фитнес-инструкторов. У меня высшее образование по адаптивной физической культуре и более 15 лет опыта в фитнесе. В работе я объясняю, зачем нужно каждое упражнение и как менять нагрузку по мере прогресса.</p>
+          <div className={`${styles.wrap} ${styles.bioInner} ${styles.reveal}`}>
+            <div>
+              <p className={styles.eyebrow}>Ваш тренер</p>
+              <h2 id="coaching-bio">Игорь Майструк</h2>
+              <p>Я фитнес-тренер, нутрициолог и основатель школы Fitness Pride, где мы готовим фитнес-инструкторов. У меня высшее образование по адаптивной физической культуре. В работе я объясняю, для чего нужно каждое упражнение и когда стоит менять нагрузку.</p>
+            </div>
+            <p className={styles.experience}><strong>15+</strong><span>лет в фитнесе</span></p>
           </div>
         </section>
 
-        <section className={`${styles.wrap} ${styles.contact}`} aria-labelledby="coaching-contact">
+        <section className={`${styles.wrap} ${styles.faq} ${styles.reveal}`} aria-labelledby="coaching-faq">
+          <h2 id="coaching-faq">Перед стартом</h2>
           <div>
-            <h2 id="coaching-contact">{enrollmentOpen ? 'Обсудим вашу цель?' : 'Сейчас набор закрыт'}</h2>
+            {questions.map(([question, answer]) => (
+              <details key={question}><summary>{question}</summary><p>{answer}</p></details>
+            ))}
+          </div>
+        </section>
+
+        <section className={`${styles.wrap} ${styles.contact} ${styles.reveal}`} aria-labelledby="coaching-contact">
+          <div>
+            <h2 id="coaching-contact">{enrollmentOpen ? 'Давайте познакомимся' : 'Сейчас набор закрыт'}</h2>
             {enrollmentOpen ? (
-              <p>Напишите мне в Telegram. Расскажу о стоимости, доступе к FitFreak и условиях старта. Мест немного, потому что я лично работаю с каждым.</p>
+              <p>Напишите мне в Telegram и расскажите, чего хотите от тренировок. Обсудим вашу цель и условия сопровождения.</p>
             ) : (
               <p>Я лично работаю с каждым клиентом и открою набор снова, когда появятся места.</p>
             )}
