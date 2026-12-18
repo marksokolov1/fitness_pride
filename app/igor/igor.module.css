@@ -125,6 +125,7 @@
 .steps { display: grid; margin: 0; padding: 0; list-style: none; }
 .steps li { position: relative; border-top: 1px solid #b8a98d; padding: 1rem .25rem 1rem 1.5rem; }
 .steps li:last-child { border-bottom: 1px solid #b8a98d; }
+.steps li[id] { scroll-margin-top: 1.25rem; }
 .steps li::before { content: ''; position: absolute; inset: .98rem auto 1rem 0; width: .13rem; background: #806745; transform-origin: top; }
 .steps .phase { color: #66553a; font-size: .875rem; font-weight: 800; }
 .steps h3 { margin-block: .35rem .65rem; }
@@ -143,21 +144,17 @@
 .appScreens img + img { margin-top: clamp(.7rem, 3vw, 2.3rem); }
 .appFigure figcaption { color: var(--muted); margin-top: .7rem; font-size: .875rem; text-align: center; }
 
-.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: clamp(1.6rem, 6vw, 5rem); padding-top: clamp(1.65rem, 3vw, 2.5rem); padding-bottom: clamp(3rem, 7vw, 5.75rem); }
-.offer [id] { scroll-margin-top: 1.25rem; }
-.offerCopy h2 + p { margin-top: .85rem; color: var(--muted); }
-.offerCopy ul { margin: 1.15rem 0 0; padding-left: 1.2rem; list-style: disc; }
-.offerCopy li + li { margin-top: .45rem; }
-.offerCopy li::marker { color: var(--gold); }
-.offerTerms { min-width: 0; border: 1px solid #706044; border-radius: .45rem; padding: clamp(1.2rem, 3.5vw, 2.3rem); background: linear-gradient(150deg, #362c1f, #211e17); }
+.offerSection { background: var(--paper); color: #24231d; }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .76fr); align-items: center; gap: clamp(1.4rem, 5vw, 4rem); padding-block: clamp(2.35rem, 5vw, 4rem); }
+.offerCopy h2 { text-wrap: pretty; }
+.offerCopy ul { margin: 1.25rem 0 0; padding-left: 0; list-style: none; }
+.offerCopy li { padding-block: .6rem; border-top: 1px solid #bbad92; }
+.offerCopy li:last-child { border-bottom: 1px solid #bbad92; }
+.offerTerms { min-width: 0; border-radius: .45rem; padding: clamp(1.2rem, 3.5vw, 2.3rem); background: #29231a; color: var(--ink); }
 .offerTerms > p + p { margin-block: .9rem 1.2rem; color: var(--muted); }
 .cost { display: grid; gap: .35rem; }
 .cost strong { color: var(--gold); font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(2.7rem, 6.5vw, 4.5rem); line-height: 1; font-weight: 550; }
 
-.review { padding-top: clamp(1.75rem, 4vw, 3rem); }
-.reviewNote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: .65rem clamp(1.25rem, 4vw, 3rem); padding: clamp(1rem, 2.5vw, 1.65rem); border: 1px solid #4c4233; border-inline-start: 2px solid #b69361; border-radius: .25rem; background: #211e18; }
-.reviewNote h2 { font-size: clamp(1.25rem, 2.4vw, 1.85rem); letter-spacing: -.035em; }
-.reviewNote p { color: var(--muted); }
 .bioInner, .faq, .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.65rem clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 7vw, 5.75rem); }
 .bio h2 + p, .contact h2 + p { margin-top: 1rem; max-width: 34rem; color: var(--muted); }
 
@@ -196,7 +193,7 @@
   .heroAction, .contact { text-align: center; }
   .heroAction { align-items: center; }
   .heroAction .button, .contact .button { width: 100%; }
-  .process, .reviewNote, .bioInner, .faq, .contact, .appInner, .offer { grid-template-columns: 1fr; }
+  .process, .bioInner, .faq, .contact, .appInner, .offer { grid-template-columns: 1fr; }
   .offerTerms .button { width: 100%; }
   .processIntro h2 { max-width: none; }
 }
