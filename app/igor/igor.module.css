@@ -70,6 +70,8 @@
 .intro { max-width: 32rem; color: #dedcd1; font-size: clamp(1rem, 1.55vw, 1.23rem); }
 .heroAction { display: flex; align-items: flex-start; flex-direction: column; gap: .6rem; margin-top: 1.35rem; }
 .heroAction span { color: var(--muted); font-size: .875rem; }
+.priceLink { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gold); font-size: .9375rem; font-weight: 750; text-decoration: underline; text-underline-offset: .25em; }
+.priceLink:hover { color: var(--ink); }
 
 .button {
   display: inline-flex;
@@ -141,7 +143,8 @@
 .appScreens img + img { margin-top: clamp(.7rem, 3vw, 2.3rem); }
 .appFigure figcaption { color: var(--muted); margin-top: .7rem; font-size: .875rem; text-align: center; }
 
-.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: clamp(1.6rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 5.75rem); }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: center; gap: clamp(1.6rem, 6vw, 5rem); padding-top: clamp(1.65rem, 3vw, 2.5rem); padding-bottom: clamp(3rem, 7vw, 5.75rem); }
+.offer [id] { scroll-margin-top: 1.25rem; }
 .offerCopy h2 + p { margin-top: .85rem; color: var(--muted); }
 .offerCopy ul { margin: 1.15rem 0 0; padding-left: 1.2rem; list-style: disc; }
 .offerCopy li + li { margin-top: .45rem; }
@@ -151,15 +154,12 @@
 .cost { display: grid; gap: .35rem; }
 .cost strong { color: var(--gold); font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(2.7rem, 6.5vw, 4.5rem); line-height: 1; font-weight: 550; }
 
-.example, .bioInner, .faq, .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.65rem clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 7vw, 5.75rem); }
-.example h2 { max-width: 14ch; }
-.example h2 + p, .bio h2 + p, .contact h2 + p { margin-top: 1rem; max-width: 34rem; color: var(--muted); }
-.exchange { padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid #635239; border-radius: .4rem; background: linear-gradient(145deg, #30271b, #1e1c17 55%); }
-.exchange .eyebrow { margin-bottom: .9rem; color: var(--gold); }
-.exchange strong { display: block; font-size: .875rem; margin-bottom: .18rem; }
-.clientMessage, .coachMessage { max-width: 90%; width: fit-content; padding: .75rem .9rem; border-radius: .28rem; }
-.clientMessage { background: #30312a; }
-.coachMessage { margin: .65rem 0 0 auto; background: #dfc58f; color: #292115; }
+.review { padding-top: clamp(1.75rem, 4vw, 3rem); }
+.reviewNote { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: .65rem clamp(1.25rem, 4vw, 3rem); padding: clamp(1rem, 2.5vw, 1.65rem); border: 1px solid #4c4233; border-inline-start: 2px solid #b69361; border-radius: .25rem; background: #211e18; }
+.reviewNote h2 { font-size: clamp(1.25rem, 2.4vw, 1.85rem); letter-spacing: -.035em; }
+.reviewNote p { color: var(--muted); }
+.bioInner, .faq, .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 1.65rem clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 7vw, 5.75rem); }
+.bio h2 + p, .contact h2 + p { margin-top: 1rem; max-width: 34rem; color: var(--muted); }
 
 .bio { background: #25221b; border-block: 1px solid #544631; }
 .bio .eyebrow { margin-bottom: .65rem; color: var(--gold); }
@@ -196,10 +196,9 @@
   .heroAction, .contact { text-align: center; }
   .heroAction { align-items: center; }
   .heroAction .button, .contact .button { width: 100%; }
-  .process, .example, .bioInner, .faq, .contact, .appInner, .offer { grid-template-columns: 1fr; }
+  .process, .reviewNote, .bioInner, .faq, .contact, .appInner, .offer { grid-template-columns: 1fr; }
   .offerTerms .button { width: 100%; }
   .processIntro h2 { max-width: none; }
-  .clientMessage, .coachMessage { max-width: 96%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -212,7 +211,6 @@
   @supports (animation-timeline: view()) {
     .reveal, .steps li { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 32%; }
     .steps li::before { animation: draw linear both; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-    .coachMessage { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 44%; }
     .reveal:focus-within { animation: none; }
   }
 }

@@ -111,6 +111,7 @@ export default function IgorCoachingPage() {
               <p className={styles.intro}>Вы тренируетесь по моей программе и видео. Я лично отвечаю в Telegram, разбираю вашу неделю и меняю план тренировок и питания по мере прогресса.</p>
               <div className={styles.heroAction}>
                 <ConditionsLink className={styles.button} />
+                <a className={styles.priceLink} href="#coaching-offer">Что входит и сколько стоит</a>
                 <span>{enrollmentOpen ? 'Мест немного. Вы общаетесь напрямую со мной.' : 'Сейчас все места заняты'}</span>
               </div>
             </div>
@@ -156,15 +157,10 @@ export default function IgorCoachingPage() {
           </div>
         </section>
 
-        <section className={`${styles.wrap} ${styles.example} ${styles.reveal}`} aria-labelledby="coaching-example">
-          <div>
-            <h2 id="coaching-example">Как я корректирую вашу нагрузку</h2>
-            <p>По вашим отчётам я вижу, как даётся нагрузка, и объясняю, что изменить к следующей тренировке.</p>
-          </div>
-          <div className={styles.exchange}>
-            <p className={styles.eyebrow}>Пример переписки</p>
-            <div className={styles.clientMessage}><strong>Вы</strong><p>В жиме гантелей сделал 12 повторений в первом подходе, а в последнем только 7. На следующей тренировке вес прибавлять?</p></div>
-            <div className={styles.coachMessage}><strong>Игорь</strong><p>Вес пока оставим. В первом подходе остановись на 10 повторениях и чуть дольше отдохни перед следующим. Посмотрим, получится ли выполнить все подходы ровнее. Обновлю это в плане.</p></div>
+        <section className={`${styles.wrap} ${styles.review}`} aria-labelledby="coaching-example">
+          <div className={styles.reviewNote}>
+            <h2 id="coaching-example">Что вы получаете после разбора</h2>
+            <p>Посмотрю ваш отчёт и видео, если вы его прислали. Объясню, что стоит изменить, и при необходимости обновлю план в FitFreak Pro.</p>
           </div>
         </section>
 
